@@ -1,0 +1,26 @@
+<local:WorkspaceForm xmlns:local="clr-namespace:Mazandasht.Desktop.Views" x:Class="Mazandasht.Desktop.Views.ProductGradeQuickAddWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ MaxWidth="760" HorizontalAlignment="Stretch"
+ Background="{DynamicResource Forest}" Foreground="{DynamicResource TextMain}" FlowDirection="RightToLeft" FontFamily="{StaticResource AppFontFamily}">
+ <Grid Margin="20">
+  <Border Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="18" Padding="22">
+   <StackPanel>
+    <TextBlock Text="تعریف گرید مرجع محصول" FontSize="22" FontWeight="Bold"/>
+    <TextBlock Text="رتبه ۱ پایین‌ترین گرید این محصول است. ترتیب در این نسخه تغییرپذیر نیست؛ پیش از ثبت، مرجع را با تأیید مدیر بررسی کنید." Foreground="{DynamicResource Warning}" TextWrapping="Wrap" Margin="0,6,0,17"/>
+    <TextBlock Text="محصول *"/>
+    <ComboBox x:Name="ProductBox" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,5,0,13" Padding="9" Background="{DynamicResource ShellSurface}" Foreground="{DynamicResource TextMain}"/>
+    <Grid Margin="0,0,0,13">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <StackPanel Grid.Column="0" Margin="0,0,8,0"><TextBlock Text="کد ثابت *"/><TextBox x:Name="CodeBox" Text="GRADE01" Margin="0,5,0,0" FlowDirection="LeftToRight"/></StackPanel>
+     <StackPanel Grid.Column="1" Margin="8,0,0,0"><TextBlock Text="نام نمایشی *"/><TextBox x:Name="NameBox" Margin="0,5,0,0"/></StackPanel>
+    </Grid>
+    <TextBlock Text="رتبهٔ مقایسه از پایین به بالا *"/>
+    <TextBox x:Name="RankBox" Margin="0,5,0,13" FlowDirection="LeftToRight"/>
+    <CheckBox x:Name="ConfirmReferenceBox" Content="ترتیب رتبه این گرید را به‌عنوان مرجع مقایسه برای محصول انتخاب‌شده تأیید می‌کنم." Margin="0,0,0,16"/>
+    <Button Content="ثبت گرید مرجع" Background="{DynamicResource Emerald}" Height="46" Click="Save_Click"/>
+    <TextBlock x:Name="ErrorText" Foreground="{DynamicResource ErrorText}" Margin="0,10,0,0" TextWrapping="Wrap"/>
+   </StackPanel>
+  </Border>
+ </Grid>
+</local:WorkspaceForm>
