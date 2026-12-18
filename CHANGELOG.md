@@ -4,7 +4,7 @@
 - Added the first source-linked Sales Invoice flow from an approved outbound weigh ticket, with provisional-price snapshots and a one-invoice-per-outbound guard.
 - Added seller-settlement revisions, nullable row/expense inputs, Rial calculations, preliminary grade-weight analysis, original-file BLOB/hash preservation, and review/approval gates without accounting or inventory posting.
 - Added settlement header/row/cost change history, invoice-level browsing of every settlement revision, an audited manager return-to-draft path, reset-preview counts for costs/history rows, and routing of sales approvals through their detail views.
-- OCR, operational posting, and production-ready accounting/expense links remain out of scope; Windows/.NET build and automated tests remain pending (static parsing and a separate SQLite harness are not substitutes).
+- OCR, operational posting, and production-ready accounting/expense links remain out of scope; the Windows GitHub Actions domain tests and x64 build passed (Run `50304132364`). C# migration execution through the app's SQLite provider, Backup/Restore integration, and Windows 8.1 validation remain pending.
 
 ## 0.1.0-foundation — 2026-11-29
 - Initialized private product repository and engineering documentation.

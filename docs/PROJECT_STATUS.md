@@ -3,11 +3,14 @@
 تاریخ: 2026-12-13
 
 ## مخزن و شواهد Build
-- مخزن خصوصی: https://github.com/MazandGit/Mazandasht
-- شاخه اصلی: main
+- مخزن عمومی: https://github.com/MindMazan-eng/Financial-Mazan
+- شاخه اصلی: main؛ توسعه فعلی در Pull Request شماره 1 از شاخه `arena/7915fa66-financial-mazan`
 - Solution: WPF / C# 7.3 / .NET Framework 4.8 / x64 / SQLite
-- GitHub Actions روی Windows Server 2022: Build موفق.
-- تست‌های خودکار: 9 از 9 موفق.
+- GitHub Actions روی Windows Server 2022 برای تغییرات Foundation فروش/صافی: Restore، تست‌های دامنه، Build x64 و بارگذاری Artifact همگی موفق؛ Run `50304132364` روی Commit `e791e7e517f746c7a60c39accd9edcf6ad76750f`.
+- Artifact Build: `mazandasht-foundation-win-x64` (Artifact ID `17230012846`).
+- اجرای migration نسخه‌های ۱ تا ۳ با SQLite provider واقعی برنامه، Backup/Restore و آزمون Windows 8.1 هنوز تأیید نشده‌اند.
+
+### شواهد تاریخی Foundation اولیه
 - Installer Foundation Alpha با Inno Setup 6 ساخته و به‌صورت Artifact منتشر شده است.
 - Run: 46274481586
 - Commit: 4810771b814247c74be73670ae7d4bc965b0de25
@@ -15,7 +18,7 @@
 - Installer SHA-256: 42E1C90197FB359FDB811C9E377A38ABDF414100BBD4FA38F5A923F5BC3FC2E3
 - Artifact ZIP SHA-256: 39c71f4a4a9363a2702e78d1447f2c62575287ed7d2ecd434cc397b6905090de
 - Artifact retention تا 2027-02-27
-- این شواهد Build روی Windows Server 2022 مربوط به Commit تاریخی بالا هستند؛ تغییرات فعلی فروش/صافی در این workspace هنوز Build یا تست نشده‌اند و تست Windows 8.1 واقعی نیز انجام نشده است.
+- شواهد فوق مربوط به Commit تاریخی `4810771...` و محصول Foundation اولیه هستند؛ برای تغییرات جاری فروش/صافی، Run جدید بالا مرجع است. Windows 8.1 واقعی همچنان تست نشده است.
 
 ## پیاده‌سازی‌شده
 | قابلیت | وضعیت |

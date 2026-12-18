@@ -22,7 +22,7 @@ Financial operations system
     dotnet test tests/Mazandasht.Core.Tests/Mazandasht.Core.Tests.csproj -c Release
     dotnet build src/Mazandasht.Desktop/Mazandasht.Desktop.csproj -c Release -p:PlatformTarget=x64
 
-GitHub Actions روی Windows Server 2022، در Commit تاریخی ثبت‌شده در `docs/BUILD_EVIDENCE.md`، 9 تست دامنه را PASS کرده و WPF x64 را Build کرده است؛ این نتیجه مربوط به تغییرات فعلی فروش/صافی نیست و تست Windows 8.1 واقعی هم نیست. تغییرات فعلی هنوز باید روی Windows CI، همراه تست‌های دامنه و migration، تأیید شوند.
+GitHub Actions روی Windows Server 2022 برای تغییرات فعلی فروش/صافی، Restore، تست‌های دامنه و Build x64 را با موفقیت گذرانده است (Run `50304132364`؛ جزئیات در `docs/PROJECT_STATUS.md`). این CI اجرای migration با SQLite provider برنامه، Backup/Restore یا Windows 8.1 واقعی را پوشش نمی‌دهد؛ از این Foundation برای عملیات واقعی استفاده نکنید.
 
 ## Installer Foundation Alpha
 Workflow ساخت Installer در پوشه .github/workflows قرار دارد. آخرین Artifact و شواهد Build در docs/PROJECT_STATUS.md ثبت شده‌اند. Artifactهای GitHub Actions زمان‌دارند و جایگزین Release دائمی نیستند.

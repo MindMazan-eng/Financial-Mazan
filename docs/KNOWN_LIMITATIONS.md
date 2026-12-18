@@ -12,7 +12,7 @@
 - Backup دستی/خروج، Restore پایه و Reset با Preview و Backup اجباری پیاده‌سازی شده‌اند؛ Restore فقط برای فایل هم‌ساختار و دارای حساب مدیر هم‌نام است.
 - نمایشگر دوم، چاپ و گزارش‌ساز کامل نشده‌اند.
 - تأیید سند عمومی، قبض باسکول، فاکتور و صافی فقط وضعیت/نسخه را قفل می‌کند؛ هیچ Ledger مالی یا انباری ایجاد نمی‌شود.
-- تغییرات فعلی sales/settlement هنوز Build، تست خودکار و migration پایگاه داده را نگذرانده‌اند؛ تا تأیید CI صرفاً کد در حال توسعه‌اند.
+- تغییرات sales/settlement، تست‌های دامنه و Build x64 در Windows GitHub Actions موفق شده‌اند؛ اما اجرای migration نسخه‌های جاری با SQLite provider برنامه و Backup/Restore integration هنوز تأیید نشده است.
 - دسترسی‌ها هنوز Permission Matrix کامل و تست نفوذ ندارند.
 - Workbookهای واقعی هنوز Sheet/Formula/Validation-level audit نشده‌اند.
 - Installer روی CI ساخته شده؛ Windows 8.1 واقعی هنوز تست نشده است.
