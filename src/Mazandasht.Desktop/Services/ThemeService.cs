@@ -44,10 +44,9 @@ namespace Mazandasht.Desktop.Services
             var palette = useLight ? LightPalette : DarkPalette;
             if (Application.Current != null)
             {
-                var converter = new ColorConverter();
                 foreach (var entry in palette)
                 {
-                    var color = (Color)converter.ConvertFromString(entry.Value);
+                    var color = (Color)ColorConverter.ConvertFromString(entry.Value);
                     var brush = new SolidColorBrush(color);
                     brush.Freeze();
                     Application.Current.Resources[entry.Key] = brush;

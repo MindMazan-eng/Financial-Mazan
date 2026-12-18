@@ -567,14 +567,14 @@ VALUES(@d,@i,@r,@prev,0,0,0,'{}',@alg,@t,@t)", c, tx))
             var data = new SalesSettlementEditorData { Lines = new List<SettlementLineDraft>(), Costs = new List<SettlementCostDraft>() };
             int invoiceDocumentId;
             using (var c = Database.Open())
-            using (var cmd = new SQLiteCommand(@"SELECT ss.Id,ss.SettlementDocumentId,ss.InvoiceDocumentId,ss.RevisionNo,d.Status,
+            using (var headerCommand = new SQLiteCommand(@"SELECT ss.Id,ss.SettlementDocumentId,ss.InvoiceDocumentId,ss.RevisionNo,d.Status,
  ss.CommissionSource,ss.CommissionSpecified,ss.CommissionPercent,ss.CommissionAmountRial,ss.FreightRial,
  ss.AnnouncedSettlementRial,ss.GrossSalesRial,ss.OtherExpensesRial,ss.CalculatedNetSettlementRial,ss.VarianceRial,
  ss.OriginalFileName,ss.OriginalFileMimeType,ss.OriginalFileSha256,ss.OriginalFileBytes,ss.RawOcrJson,ss.InputHash,ss.AnalysisJson
 FROM SalesSettlements ss JOIN Documents d ON d.Id=ss.SettlementDocumentId WHERE ss.SettlementDocumentId=@id AND d.DocumentType='SALES_SETTLEMENT'", c))
             {
-                cmd.Parameters.AddWithValue("@id", settlementDocumentId);
-                using (var r = cmd.ExecuteReader())
+                headerCommand.Parameters.AddWithValue("@id", settlementDocumentId);
+                using (var r = headerCommand.ExecuteReader())
                 {
                     if (!r.Read()) throw new InvalidOperationException("پیش‌نویس صافی پیدا نشد.");
                     data.SettlementId = r.GetInt32(0); data.SettlementDocumentId = r.GetInt32(1);
@@ -598,11 +598,11 @@ FROM SalesSettlements ss JOIN Documents d ON d.Id=ss.SettlementDocumentId WHERE 
                     data.AnalysisJson = r.IsDBNull(21) ? "{}" : r.GetString(21);
                 }
 
-                using (var cmd = new SQLiteCommand(@"SELECT Id,RowNumber,TypeLabel,ProductId,GradeRank,BasketCount,GrossWeightKg,TareWeightKg,LossPercent,NetWeightKg,UnitPriceRial,ReportedAmountRial,RawOcrJson,CorrectedBy,CorrectedAt
+                using (var lineCommand = new SQLiteCommand(@"SELECT Id,RowNumber,TypeLabel,ProductId,GradeRank,BasketCount,GrossWeightKg,TareWeightKg,LossPercent,NetWeightKg,UnitPriceRial,ReportedAmountRial,RawOcrJson,CorrectedBy,CorrectedAt
 FROM SalesSettlementLines WHERE SettlementId=@s AND IsDeleted=0 ORDER BY RowNumber", c))
                 {
-                    cmd.Parameters.AddWithValue("@s", data.SettlementId);
-                    using (var r = cmd.ExecuteReader())
+                    lineCommand.Parameters.AddWithValue("@s", data.SettlementId);
+                    using (var r = lineCommand.ExecuteReader())
                         while (r.Read()) data.Lines.Add(new SettlementLineDraft
                         {
                             Id = r.GetInt64(0), RowNumber = r.GetInt32(1), TypeLabel = r.GetString(2),
@@ -617,10 +617,10 @@ FROM SalesSettlementLines WHERE SettlementId=@s AND IsDeleted=0 ORDER BY RowNumb
                             CorrectedAt = r.IsDBNull(14) ? null : r.GetString(14)
                         });
                 }
-                using (var cmd = new SQLiteCommand("SELECT Id,RowNumber,Description,AmountRial FROM SalesSettlementCosts WHERE SettlementId=@s AND IsDeleted=0 ORDER BY RowNumber", c))
+                using (var costCommand = new SQLiteCommand("SELECT Id,RowNumber,Description,AmountRial FROM SalesSettlementCosts WHERE SettlementId=@s AND IsDeleted=0 ORDER BY RowNumber", c))
                 {
-                    cmd.Parameters.AddWithValue("@s", data.SettlementId);
-                    using (var r = cmd.ExecuteReader())
+                    costCommand.Parameters.AddWithValue("@s", data.SettlementId);
+                    using (var r = costCommand.ExecuteReader())
                         while (r.Read()) data.Costs.Add(new SettlementCostDraft
                         {
                             Id = r.GetInt64(0), RowNumber = r.GetInt32(1), Description = r.GetString(2),
