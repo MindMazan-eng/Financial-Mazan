@@ -1,0 +1,165 @@
+<Application x:Class="Mazandasht.Desktop.App"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ ShutdownMode="OnMainWindowClose">
+ <Application.Resources>
+  <!-- Shared semantic palette. ThemeService replaces these brushes per user; consumers use DynamicResource. -->
+  <SolidColorBrush x:Key="Forest" Color="#0B1713"/>
+  <SolidColorBrush x:Key="ShellSurface" Color="#102019"/>
+  <SolidColorBrush x:Key="Panel" Color="#14241E"/>
+  <SolidColorBrush x:Key="PanelLight" Color="#1A3026"/>
+  <SolidColorBrush x:Key="PanelAlt" Color="#193027"/>
+  <SolidColorBrush x:Key="PanelHover" Color="#204235"/>
+  <SolidColorBrush x:Key="InputBackground" Color="#102019"/>
+  <SolidColorBrush x:Key="TableRowAlt" Color="#1E332A"/>
+  <SolidColorBrush x:Key="ButtonHover" Color="#234D3A"/>
+  <SolidColorBrush x:Key="Emerald" Color="#087A43"/>
+  <SolidColorBrush x:Key="EmeraldDeep" Color="#064E32"/>
+  <SolidColorBrush x:Key="Citrus" Color="#F07818"/>
+  <SolidColorBrush x:Key="Lime" Color="#78C82A"/>
+  <SolidColorBrush x:Key="TextMain" Color="#E8F0EA"/>
+  <SolidColorBrush x:Key="TextMuted" Color="#A8B8AC"/>
+  <SolidColorBrush x:Key="TextSubtle" Color="#84968A"/>
+  <SolidColorBrush x:Key="Line" Color="#294238"/>
+  <SolidColorBrush x:Key="Error" Color="#C83D45"/>
+  <SolidColorBrush x:Key="ErrorText" Color="#FF8B83"/>
+  <SolidColorBrush x:Key="ErrorSurface" Color="#3A201D"/>
+  <SolidColorBrush x:Key="Warning" Color="#D99B26"/>
+  <SolidColorBrush x:Key="WarningSurface" Color="#2B261A"/>
+  <SolidColorBrush x:Key="WarningBorder" Color="#73572B"/>
+  <SolidColorBrush x:Key="WarningText" Color="#EACB8C"/>
+  <SolidColorBrush x:Key="Info" Color="#3D83B9"/>
+  <SolidColorBrush x:Key="Danger" Color="#69342D"/>
+  <SolidColorBrush x:Key="WarnDark" Color="#8A5424"/>
+  <SolidColorBrush x:Key="AccentFocus" Color="#F3D494"/>
+  <SolidColorBrush x:Key="TransparentBrush" Color="Transparent"/>
+  <FontFamily x:Key="AppFontFamily">pack://application:,,,/Mazandasht;component/Assets/Fonts/#Vazirmatn</FontFamily>
+
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+   <Setter Property="Background" Value="{DynamicResource PanelLight}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="14,9"/>
+   <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}"/>
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9" Padding="{TemplateBinding Padding}">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource ButtonHover}"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.78"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.45"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="IconButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Width" Value="38"/>
+   <Setter Property="Height" Value="38"/>
+   <Setter Property="Padding" Value="0"/>
+   <Setter Property="FontSize" Value="18"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style x:Key="SidebarButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Width" Value="54"/>
+   <Setter Property="Height" Value="46"/>
+   <Setter Property="Padding" Value="0"/>
+   <Setter Property="FontSize" Value="23"/>
+   <Setter Property="HorizontalAlignment" Value="Center"/>
+   <Setter Property="Margin" Value="0,4"/>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="{DynamicResource InputBackground}"/>
+   <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="10,8"/>
+   <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}"/>
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="CaretBrush" Value="{DynamicResource TextMain}"/>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="Background" Value="{DynamicResource PanelLight}"/>
+   <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="8,5"/>
+   <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}"/>
+   <Setter Property="FontSize" Value="12"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style TargetType="ComboBoxItem">
+   <Setter Property="Background" Value="{DynamicResource PanelLight}"/>
+   <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+   <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}"/>
+   <Setter Property="Padding" Value="8,5"/>
+  </Style>
+  <Style TargetType="ContextMenu">
+   <Setter Property="Background" Value="{DynamicResource Panel}"/>
+   <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+   <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}"/>
+  </Style>
+  <Style TargetType="MenuItem">
+   <Setter Property="Background" Value="{DynamicResource Panel}"/>
+   <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+   <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}"/>
+   <Setter Property="Padding" Value="8,5"/>
+  </Style>
+  <Style TargetType="DataGridColumnHeader">
+   <Setter Property="Background" Value="{DynamicResource PanelLight}"/>
+   <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+   <Setter Property="Padding" Value="8,4"/>
+   <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}"/>
+  </Style>
+  <Style TargetType="TabItem">
+   <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+   <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="TabItem">
+     <Border x:Name="TabBorder" Background="{DynamicResource PanelAlt}" BorderThickness="0,0,0,3" BorderBrush="{DynamicResource TransparentBrush}" Padding="12,7" Margin="2" CornerRadius="7,7,0,0">
+      <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsSelected" Value="True"><Setter TargetName="TabBorder" Property="BorderBrush" Value="{DynamicResource Lime}"/><Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource PanelHover}"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="TabBorder" Property="BorderBrush" Value="{DynamicResource AccentFocus}"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="TabBorder" Property="Opacity" Value="0.5"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="DataGrid">
+   <Setter Property="Background" Value="{DynamicResource Panel}"/>
+   <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+   <Setter Property="RowBackground" Value="{DynamicResource Panel}"/>
+   <Setter Property="AlternatingRowBackground" Value="{DynamicResource TableRowAlt}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+   <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+   <Setter Property="HeadersVisibility" Value="Column"/>
+   <Setter Property="CanUserAddRows" Value="False"/>
+   <Setter Property="AutoGenerateColumns" Value="False"/>
+   <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}"/>
+   <Setter Property="RowHeight" Value="40"/>
+   <Setter Property="ColumnHeaderHeight" Value="42"/>
+  </Style>
+  <Style TargetType="DataGridRow">
+   <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+   <Style.Triggers>
+    <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="{DynamicResource EmeraldDeep}"/><Setter Property="Foreground" Value="{DynamicResource TextMain}"/></Trigger>
+   </Style.Triggers>
+  </Style>
+  <Style TargetType="ToolTip">
+   <Setter Property="Background" Value="{DynamicResource ShellSurface}"/>
+   <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+   <Setter Property="Padding" Value="8,5"/>
+   <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}"/>
+  </Style>
+ </Application.Resources>
+</Application>
