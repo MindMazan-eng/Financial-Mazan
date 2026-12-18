@@ -239,8 +239,10 @@ namespace Mazandasht.Core.Tests
         private static void AddRows(ICollection<SettlementGradeWeight> rows, int rank, decimal totalKg, int count)
         {
             decimal each = totalKg / count;
-            for (int i = 0; i < count; i++)
+            for (int i = 0; i < count - 1; i++)
                 rows.Add(new SettlementGradeWeight { ProductId = 1, GradeRank = rank, NetWeightKg = each });
+            // Keep the fixture's aggregate exact when each share is a repeating decimal (for example, 10 / 15).
+            rows.Add(new SettlementGradeWeight { ProductId = 1, GradeRank = rank, NetWeightKg = totalKg - each * (count - 1) });
         }
     }
 }
