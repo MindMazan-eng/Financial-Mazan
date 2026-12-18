@@ -27,7 +27,29 @@ jobs:
       - name: Restore
         run: dotnet restore Mazandasht.sln
       - name: Test domain library
-        run: dotnet test tests/Mazandasht.Core.Tests/Mazandasht.Core.Tests.csproj --configuration Release --no-restore
+        id: domain_tests
+        run: dotnet test tests/Mazandasht.Core.Tests/Mazandasht.Core.Tests.csproj --configuration Release --no-restore --logger "trx;LogFileName=domain-tests.trx" --results-directory TestResults
+      - name: Report failed test details
+        if: failure() && steps.domain_tests.outcome == 'failure'
+        shell: pwsh
+        run: |
+          $reports = @(Get-ChildItem -Path TestResults -Filter '*.trx' -Recurse -ErrorAction SilentlyContinue)
+          if (-not $reports) {
+            Write-Host "::warning::Test command failed before producing a TRX report."
+            exit 0
+          }
+          foreach ($report in $reports) {
+            [xml]$trx = Get-Content -Path $report.FullName -Raw
+            $failedTests = @($trx.TestRun.Results.UnitTestResult | Where-Object { $_.outcome -eq 'Failed' })
+            foreach ($test in $failedTests) {
+              $detail = [string]$test.Output.ErrorInfo.Message
+              $stack = [string]$test.Output.ErrorInfo.StackTrace
+              if ($stack) { $detail += "`n" + $stack }
+              $message = ([string]$test.testName) + ': ' + $detail
+              $message = $message.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+              Write-Host "::error title=Failed .NET test::$message"
+            }
+          }
       - name: Build desktop x64
         run: dotnet build src/Mazandasht.Desktop/Mazandasht.Desktop.csproj --configuration Release --no-restore -p:PlatformTarget=x64
       - name: Upload desktop build
